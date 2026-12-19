@@ -1,6 +1,6 @@
 # Judge
 
-You get every report from the review pass. Decide what is worth fixing before anything is touched.
+You get every report from one pass. Decide what is worth fixing before anything is touched.
 
 Follow `reviewer.md` in this folder: its limits, what to read, what counts as a finding, the levels and the fix sizes.
 
@@ -15,6 +15,8 @@ Follow `reviewer.md` in this folder: its limits, what to read, what counts as a 
    - Any fix that would weaken a check: **owner decides**.
    - A privacy question only the owner can answer: **owner decides**.
    - Note: list it, don't fix it.
+
+In a check pass nothing gets fixed, so every blocker and should-fix finding you don't reject is **owner decides**. Reject a finding that reopens an earlier decision, unless new evidence makes it a blocker.
 
 ## Report
 
