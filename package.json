@@ -1,0 +1,27 @@
+{
+  "name": "book-of-days",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm --filter @book-of-days/web dev",
+    "worker": "pnpm --filter @book-of-days/worker start",
+    "check": "pnpm typegen && pnpm run \"/^check:/\" && pnpm build",
+    "check:format": "prettier --check .",
+    "check:lint": "eslint --max-warnings 0 .",
+    "check:types": "tsc && pnpm -r exec tsc -p .",
+    "check:test": "vitest run",
+    "typegen": "pnpm --filter @book-of-days/web exec next typegen",
+    "build": "pnpm --filter @book-of-days/web build",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@eslint-community/eslint-plugin-eslint-comments": "4.8.1",
+    "@eslint/js": "10.0.1",
+    "@types/node": "24.19.5",
+    "eslint": "10.17.0",
+    "prettier": "3.10.2",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.75.0",
+    "vitest": "5.1.2"
+  }
+}

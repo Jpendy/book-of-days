@@ -1,0 +1,8 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Supply chain: wait 7 days before taking a release, and pin exact versions.
+# pnpm also fails the install if a dependency has a build script not listed in allowBuilds.
+minimumReleaseAge: 10080
+saveExact: true

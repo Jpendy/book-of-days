@@ -1,0 +1,4 @@
+# One pinned version per tool, read by both local machines and CI.
+[tools]
+node = "24.24.0"
+pnpm = "12.29.0"

@@ -1,0 +1,9 @@
+{
+  "name": "@book-of-days/core",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@book-of-days/db": "workspace:*"
+  }
+}
