@@ -12,7 +12,7 @@
     "check:test": "vitest run",
     "typegen": "pnpm --filter @book-of-days/web exec next typegen",
     "build": "pnpm --filter @book-of-days/web build",
-    "format": "prettier --write . "
+    "format": "prettier --write ."
   },
   "devDependencies": {
     "@eslint-community/eslint-plugin-eslint-comments": "4.8.1",
