@@ -27,3 +27,4 @@ Done when: the two of them have used it for a week and no entry has been lost.
 - Search
 - "On this day" in past years
 - Export or print a book
+Flag test.
