@@ -35,6 +35,7 @@ Settle each one in its ticket, then move it to Decided or an ADR.
 - One ticket, one PR, one concern. Claude drafts tickets, and the owner approves them.
 - A ticket with open design questions gets a short design note, agreed before any code.
 - Run the `pr-review` skill before opening a PR. Gap: nothing checks that it ran.
+- A PR that changes guardrail files gets a `guardrail-change` label and a comment listing them. It warns and never blocks. The list is in `.github/guardrail-flag/flag.ts`. Gap: it watches config files, so the review looks for skipped tests and `eslint-disable` in ordinary code.
 - Only the owner merges. Ask before staging, committing, installing or changing the system.
 - Board: Todo, In Progress, In Review, Done. Todo order is the queue, top first.
 - Keep runtime code simple: validate at the edges (forms, APIs, queue messages, config) and trust internal callers.

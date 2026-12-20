@@ -1,0 +1,40 @@
+# Labels a PR that changes guardrail files and lists them in a comment, so the change can't be missed.
+# It warns and never blocks.
+#
+# pull_request_target runs main's copy of this file, so a PR can't edit the flag to dodge it.
+# That trigger gets a write token, so this job must never check out or run the PR's code.
+# It checks out main and reads the PR's changed files from the API, as data.
+#
+# It needs two repo settings: an Actions policy allowing pull_request_target for this file, since GitHub
+# blocks that trigger by default in public repos, and an existing guardrail-change label.
+# Gap: nothing checks either one.
+name: Guardrail flag
+
+on:
+  pull_request_target:
+
+permissions: {}
+
+concurrency:
+  group: guardrail-flag-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  flag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          sparse-checkout: .github/guardrail-flag
+          persist-credentials: false
+      # The runner's own Node, so no other action runs with the write token.
+      - run: node .github/guardrail-flag/main.ts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}

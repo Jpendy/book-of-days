@@ -1,5 +1,5 @@
 {
   "extends": "./tsconfig.base.json",
   "compilerOptions": { "allowJs": true, "checkJs": true },
-  "include": ["*.config.ts", "*.config.mjs", ".claude/hooks/*.ts"]
+  "include": ["*.config.ts", "*.config.mjs", ".claude/hooks/*.ts", ".github/guardrail-flag/*.ts"]
 }
