@@ -11,18 +11,16 @@ Scope and order live in `docs/roadmap.md`. Work lives in GitHub issues on the Bo
 - **Books are private.** Only people invited to a book can open it.
 - **A day can hold any number of entries,** grouped by day on the timeline. Nothing is unique per date.
 - **Idempotency keys stop duplicate entries.** The client creates the key when a draft starts, and the database enforces it.
-- **Packages:** pnpm workspaces with `web`, `worker`, `core` and `db`. `web` can't import `db`, only `core`.
-- **Rules are enforced, not just written down.** Each rule uses the strongest layer that can express it: the language and package structure first, then lint, then tests or database constraints. Claude hooks and CI run the same checks, and CI blocks the merge. A design note says which layer enforces each of its rules, and calls out any rule with no check as a gap.
+- **Stack** ([ADR 1](docs/adr/0001-stack.md)): Postgres, Drizzle, pg-boss, Zod, Better Auth (emailed codes, sent by Resend), Tailwind, shadcn/ui and TanStack Query. Cloudflare R2 for files, Deepgram for transcription, Claude for the story.
+- **Packages** ([ADR 2](docs/adr/0002-package-boundaries.md)): pnpm workspaces with `web`, `worker`, `core` and `db`. `web` imports only `core`'s main entry point, `worker` imports only `core/jobs`, and only `core` imports `db`.
+- **Access** ([ADR 3](docs/adr/0003-access-rule.md)): every read and write goes through a `core` function that takes the signed-in viewer first. Keepers see and manage everything, contributors add entries, viewers read. Everyone except keepers sees shared entries plus their own, and a new entry isn't visible to viewers until a keeper shares it.
+- **Rules are enforced, not just written down.** Each rule uses the strongest layer that can express it: the language and package structure first, then lint, then tests or database constraints. Claude hooks and CI run the same checks, and CI blocks the merge. A design note says which layer enforces each of its rules, and calls out any rule with no check as a gap. Gaps in the ADRs' rules are listed in `docs/guardrails.md`.
 
 ## Proposed, not yet confirmed
 
 Settle each one in its ticket, then move it to Decided or an ADR.
 
-- **Access:** every read and write goes through a `core` function that takes the signed-in viewer. The worker uses its own entry point, `core/jobs`, which `web` can't import.
-- **Roles in a book:** keepers see and manage everything. Contributors add entries. Viewers read. Everyone except keepers sees shared entries plus their own.
-- **Sharing is a deliberate step.** A new entry isn't visible to viewers until a keeper shares it.
-- **Libraries:** Postgres, Drizzle, pg-boss, Zod, Better Auth (emailed codes, sent by Resend), Tailwind, shadcn/ui, TanStack Query.
-- **Services:** Cloudflare R2 for files, Deepgram for transcription, Claude for the story, Railway for hosting (check pricing first).
+- **Hosting:** to be decided in #8.
 
 ## Privacy rules
 
