@@ -1,10 +1,11 @@
 # Runs the same command as a local check, with tool versions from mise.toml, so the two can't disagree.
+#
+# It doesn't run again after a merge: main's branch rule requires a PR to pass this while up to date with main.
+# Gap: that rule is a repo setting, and nothing checks it.
 name: CI
 
 on:
   pull_request:
-  push:
-    branches: [main]
 
 permissions:
   contents: read
@@ -25,7 +26,6 @@ jobs:
           persist-credentials: false
       - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         with:
-          # renovate: datasource=github-releases depName=jdx/mise
           version: 2026.12.6
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
