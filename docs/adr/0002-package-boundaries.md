@@ -1,6 +1,6 @@
 # 2. Package boundaries
 
-Status: Accepted, 2026-12-23. The checks arrive in #3.
+Status: Accepted, 2026-12-23.
 
 ## Context
 
@@ -27,4 +27,4 @@ worker ──▶ core/jobs ──▶ db
 
 ## Consequences
 
-- #3 adds dependency-cruiser to the local checks and CI, with fixtures that prove each rule fails when broken.
+- dependency-cruiser runs in the local checks and CI (`.dependency-cruiser.mjs`), and `test/boundaries/` proves each rule fails when broken.

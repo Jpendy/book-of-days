@@ -1,3 +1,3 @@
-import { appInfo } from "@book-of-days/core";
+import { workerInfo } from "@book-of-days/core/jobs";
 
-console.log(`${appInfo().name} worker: nothing to do yet`);
+console.log(`${workerInfo().name} worker: nothing to do yet`);

@@ -15,6 +15,8 @@ const GUARDRAIL_FILES = [
   /(^|\/)tsconfig(\.[^/]+)?\.json$/,
   /(^|\/)(\.prettierrc|\.prettierignore|\.editorconfig|prettier\.config)(\.[^/]+)?$/,
   /(^|\/)(vitest|vite)\.(config|workspace)\.[^/]+$/,
+  /(^|\/)\.dependency-cruiser\.[^/]+$/,
+  /^test\/boundaries\//,
   /(^|\/)(\.?mise(\.[^/]+)?\.toml|\.tool-versions)$/,
   /(^|\/)\.?mise\//,
   /(^|\/)(pnpm-workspace\.yaml|\.npmrc|\.pnpmfile\.[^/]+)$/,
